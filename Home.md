@@ -1,6 +1,7 @@
 # faraday_middleware documentation
 
 This is a collection of middleware for the [Faraday][] project.
+See [[what changed in faraday_middleware 0.8|changes-0.8]]
 
 Example use:
 
