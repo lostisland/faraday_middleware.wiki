@@ -53,15 +53,15 @@ a Faraday stack is significant. General guidelines:
   * FaradayMiddleware::ParseXml
   * FaradayMiddleware::ParseYaml
   * FaradayMiddleware::ParseMarshal
-* FaradayMiddleware::Caching
+* [[FaradayMiddleware::Caching|Caching]]
 * FaradayMiddleware::FollowRedirects
 * FaradayMiddleware::Mashify
 * FaradayMiddleware::Rashify
 
 ## Other middleware:
 
-* FaradayMiddleware::Instrumentation
-* FaradayMiddleware::RackCompatible
+* [[FaradayMiddleware::Instrumentation|Instrumentation]]
+* [[FaradayMiddleware::RackCompatible|Caching]]
 
 
   [faraday]: https://github.com/technoweenie/faraday#readme
