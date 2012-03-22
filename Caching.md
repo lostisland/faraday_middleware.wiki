@@ -36,5 +36,7 @@ responses to disk according to HTTP freshness/expiration information,
 and subsequent requests will be validated using information in
 Last-Modified/ETag headers.
 
+Note that if Faraday is making requests to another server that uses Rack::Cache as middleware, there is currently a header "X-Content-Digest" that will cause Faraday's Rack::Cache to be unable to save anything to the entity store (https://github.com/rtomayko/rack-cache/issues/59).
+
 
   [rack-cache]: http://rtomayko.github.com/rack-cache/
