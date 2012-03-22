@@ -9,8 +9,9 @@ ActiveSupport::Cache stores.
 Example use:
 
 ``` rb
-conn.response :caching, :ignore_params => %w[access_token] do
-  cache_dir = File.join(ENV['TMPDIR'], 'cache')
+cache_dir = File.join(ENV['TMPDIR'] || '/tmp', 'cache')
+
+conn.response :caching, :ignore_params => %w[access_token] do  
   ActiveSupport::Cache::FileStore.new cache_dir, :namespace => 'my_namespace',
     :expires_in => 3600  # one hour
 end
@@ -29,6 +30,7 @@ the middleware stack in order to perform caching per HTTP spec.
 conn.use FaradayMiddleware::RackCompatible, Rack::Cache::Context,
   :metastore   => "file:#{cache_dir}/rack/meta",
   :entitystore => "file:#{cache_dir}/rack/body",
+  :ignore_headers => %w[Set-Cookie X-Content-Digest]
 ```
 
 In the above example, the stack is configured to cache successful
@@ -36,14 +38,9 @@ responses to disk according to HTTP freshness/expiration information,
 and subsequent requests will be validated using information in
 Last-Modified/ETag headers.
 
-**Warning**: Note that if Faraday is making requests to another server that uses Rack::Cache as middleware, there is currently a header "X-Content-Digest" that will cause Faraday's Rack::Cache to be unable to save anything to the entity store (https://github.com/rtomayko/rack-cache/issues/59). You may want to add "X-Content-Digest" to the ignored headers. (This setting was added in rack-cache ~> 1.2):
-
-``` rb
-conn.use FaradayMiddleware::RackCompatible, Rack::Cache::Context,
-  :metastore   => "file:#{cache_dir}/rack/meta",
-  :entitystore => "file:#{cache_dir}/rack/body",
-  :ignore_headers => ['Set-Cookie', 'X-Content-Digest'],
-```
-
+The `:ignore_headers` option is important to enable caching even if the server
+where the data is coming from uses Rack::Cache, too. This is due to
+[rack-cache issue #59][bug].
 
   [rack-cache]: http://rtomayko.github.com/rack-cache/
+  [bug]: https://github.com/rtomayko/rack-cache/issues/59
