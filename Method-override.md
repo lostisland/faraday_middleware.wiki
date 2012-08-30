@@ -7,10 +7,10 @@ This header is recognized in Rack apps by default, courtesy of the [Rack::Method
 ``` rb
 connection = Faraday.new 'http://example.com/api' do |conn|
   # rewrite all non-GET/POST requests:
-  conn.method_override
+  conn.request :method_override
 
   # rewrite just PATCH and OPTIONS requests:
-  conn.method_override rewrite: [:patch, :options]
+  conn.request :method_override, rewrite: [:patch, :options]
 end
 
 connection.patch('users/12', payload)
