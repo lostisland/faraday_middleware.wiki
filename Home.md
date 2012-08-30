@@ -45,6 +45,7 @@ a Faraday stack is significant. General guidelines:
 * FaradayMiddleware::EncodeJson
 * FaradayMiddleware::OAuth
 * FaradayMiddleware::OAuth2
+* [[FaradayMiddleware::MethodOverride|method override]]
 
 ## Response middleware:
 
