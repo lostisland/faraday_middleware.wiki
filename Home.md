@@ -65,4 +65,4 @@ a Faraday stack is significant. General guidelines:
 * [[FaradayMiddleware::RackCompatible|Caching]]
 
 
-  [faraday]: https://github.com/technoweenie/faraday#readme
+  [faraday]: https://github.com/lostisland/faraday#readme
