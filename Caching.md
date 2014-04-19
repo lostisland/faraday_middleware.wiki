@@ -42,5 +42,9 @@ The `:ignore_headers` option is important to enable caching even if the server
 where the data is coming from uses Rack::Cache, too. This is due to
 [rack-cache issue #59][bug].
 
+**Using RackCompatible middleware to mount Rack::Cache is kind of a hack**.
+Consider using [faraday-http-cache] instead.
+
   [rack-cache]: http://rtomayko.github.com/rack-cache/
   [bug]: https://github.com/rtomayko/rack-cache/issues/59
+  [faraday-http-cache]: https://github.com/plataformatec/faraday-http-cache
