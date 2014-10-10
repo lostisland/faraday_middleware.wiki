@@ -60,6 +60,25 @@ conn.response :json, :content_type => /\bjson$/
 The `:content_type` param is optional and, if omitted, the middleware
 will parse every response *regardless* of its content-type.
 
+## Vulnerability to code execution
+
+ParseYaml uses `YAML.load()` by default and as such is not safe against code injection or DoS attacks. If you're loading resources from an untrusted host or over HTTP and you're using a Psych version that supports safety, you should subclass this middleware and redefine the parser to use `safe_load()`:
+
+```rb
+class SafeYaml < FaradayMiddleware::ParseYaml
+  define_parser do |body|
+    YAML.safe_load(body)
+  end
+end
+
+Faraday.new(..) do |config|
+  config.use SafeYaml
+  ...
+end
+```
+
+Note that `YAML.safe_load` won't allow Symbol keys by default.
+
 
   [vendor]: http://en.wikipedia.org/wiki/Internet_media_type#Type_vnd
   [gh]: http://developer.github.com/v3/mime/
