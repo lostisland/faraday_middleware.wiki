@@ -63,6 +63,6 @@ a Faraday stack is significant. General guidelines:
 
 * [[FaradayMiddleware::Instrumentation|Instrumentation]]
 * [[FaradayMiddleware::RackCompatible|Caching]]
-
+* [[FaradayMiddleware::Gzip|Gzip Compression]]
 
   [faraday]: https://github.com/lostisland/faraday#readme
