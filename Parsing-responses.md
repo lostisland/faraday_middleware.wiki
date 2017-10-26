@@ -71,7 +71,7 @@ The following parsers allows to specify some options to be given to the underlyi
 In order to do so, you simply need to pass the `parser_options` option when configuring them:
 
 ``` rb
-conn.response :json, :parser_options => { :symbolise_name => true }
+conn.response :json, :parser_options => { :symbolize_names => true }
 ```
 
   [vendor]: http://en.wikipedia.org/wiki/Internet_media_type#Type_vnd
