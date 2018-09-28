@@ -73,6 +73,11 @@ In order to do so, you simply need to pass the `parser_options` option when conf
 ``` rb
 conn.response :json, :parser_options => { :symbolize_names => true }
 ```
+One example use is telling the JSON parser to return OpenStruct objects instead of Hashes:
+
+``` rb
+conn.response :json, :parser_options => { :object_class => OpenStruct }
+```
 
   [vendor]: http://en.wikipedia.org/wiki/Internet_media_type#Type_vnd
   [gh]: http://developer.github.com/v3/mime/
